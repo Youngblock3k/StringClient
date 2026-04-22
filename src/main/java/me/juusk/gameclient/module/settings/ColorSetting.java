@@ -1,7 +1,7 @@
 package me.juusk.gameclient.module.settings;
 
 
-import me.juusk.hedgehogclient.utils.ColorUtils;
+import me.juusk.gameclient.util.ColorUtils;
 
 import java.awt.*;
 

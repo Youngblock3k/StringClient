@@ -1,6 +1,7 @@
 package me.juusk.gameclient.module.settings;
 
-import me.juusk.hedgehogclient.utils.KeyboardUtils;
+
+import me.juusk.gameclient.util.KeyboardUtils;
 
 public class KeybindSetting extends Setting{
     private int key;
