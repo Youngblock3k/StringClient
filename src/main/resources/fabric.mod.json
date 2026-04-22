@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "gameclient",
+  "version": "${version}",
+
+  "name": "GameClient",
+  "description": "",
+  "authors": [],
+  "contact": {},
+
+  "license": "All-Rights-Reserved",
+  "icon": "assets/gameclient/icon.png",
+
+  "environment": "client",
+  "entrypoints": {
+    "client": ["me.juusk.gameclient.GameClient"],
+    "main": ["me.juusk.gameclient.GameMain"]
+  },
+
+  "mixins": [
+    "gameclient.mixins.json"
+  ],
+
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
