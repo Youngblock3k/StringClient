@@ -1,6 +1,6 @@
-package me.stringclient.client.gui;
+package me.stringclient.gui;
 
-import me.stringclient.client.OverlayState;
+import me.stringclient.util.OverlayState;
 import imgui.ImFontAtlas;
 import imgui.ImGui;
 import imgui.gl3.ImGuiImplGl3;
@@ -10,11 +10,7 @@ import org.lwjgl.opengl.GL11C;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Owns the imgui-java lifecycle, bound to Minecraft's *existing* GLFW window
- * and OpenGL context — this does not create a second window. Call
- * {@link #render()} once per frame from the HUD render callback.
- */
+
 public final class ImGuiManager {
 	private static final Logger STRINGCLIENT_LOG = LoggerFactory.getLogger("StringClient/ImGuiManager");
 	private static boolean initialized = false;
@@ -35,21 +31,13 @@ public final class ImGuiManager {
 		ImGui.createContext();
 		ImGui.getIO().setIniFilename(null); // don't persist imgui.ini into the game dir
 
-		// imgui-java-binding 1.87.7's GL3 backend does NOT build the font
-		// atlas itself — it expects one to already exist by the time
-		// createDeviceObjects() runs inside init(). Without this, every
-		// subsequent ImGui.newFrame() throws "Font Atlas not built!" and
-		// spams that assertion on every single frame the overlay is open,
-		// which is what was crashing the game (native access violation from
-		// the repeated failed native calls, exit code 0xC0000409).
+
 		ImFontAtlas fonts = ImGui.getIO().getFonts();
 		fonts.addFontDefault();
 		fonts.build();
 
 		implGlfw = new ImGuiImplGlfw();
-		// `true` = chain onto Minecraft's existing GLFW callbacks instead of
-		// replacing them, so normal gameplay input still works while the
-		// overlay is closed (see README "Known risk areas").
+
 		implGlfw.init(windowHandle, true);
 
 		implGl3 = new ImGuiImplGl3();
@@ -60,16 +48,7 @@ public final class ImGuiManager {
 		STRINGCLIENT_LOG.info("init() complete.");
 	}
 
-	// DIAGNOSTIC: render() used to bail out entirely (`return`) whenever
-	// OverlayState wasn't open, so if the Shift-key toggle silently never
-	// fired, ImGui never rendered a single frame — no crash, no visible
-	// error, nothing, and "it doesn't work" gave no signal as to why.
-	// render() now runs and draws a small always-visible debug window on
-	// EVERY frame, completely independent of Shift/OverlayState, so the
-	// rendering pipeline itself can be confirmed working (or not) without
-	// depending on the toggle key at all. Once this is confirmed visible,
-	// revert this to the original `if (!OverlayState.isOpen()) return;`
-	// gate — this window is not meant to ship permanently.
+
 	public static void render() {
 		init();
 		MinecraftClient client = MinecraftClient.getInstance();
@@ -85,30 +64,12 @@ public final class ImGuiManager {
 				ImGui.getIO().getDisplaySizeX(), ImGui.getIO().getDisplaySizeY());
 		}
 
-		// render() only ever runs from inside HudRenderCallback, so
-		// Minecraft has already bound a valid, complete framebuffer for HUD
-		// drawing by the time this executes — no need to rediscover or
-		// rebind it (an earlier version of this method tried reaching into
-		// GlTexture's private internals to do that, which was itself wrong,
-		// but turned out not to be the actual crash cause — see below).
+
 		GL11C.glViewport(0, 0, fbWidth, fbHeight);
 
-		// Diagnostic build revealed io.DisplaySize was -1x-1 going into the
-		// very first newFrame() — ImGuiImplGlfw's own size detection wasn't
-		// reliably picking up Minecraft's window on this chained-callback
-		// setup. Setting it explicitly and unconditionally, every frame,
-		// from the same framebuffer size already used for glViewport removes
-		// that uncertainty entirely rather than trusting implicit detection.
 		ImGui.getIO().setDisplaySize(fbWidth, fbHeight);
 
-		// Correct Dear ImGui frame lifecycle is: platform backend newFrame →
-		// renderer backend newFrame → ImGui::NewFrame → submit UI →
-		// ImGui::Render → renderer backend RenderDrawData. implGl3.newFrame()
-		// was previously called AFTER ImGui.render() (right before
-		// renderDrawData), which is out of order — it needs to run before
-		// ImGui.newFrame() so the renderer backend (and its device objects:
-		// shader/VAO/font-atlas texture) are ready before any widgets for
-		// this frame are submitted.
+
 		implGlfw.newFrame();
 		implGl3.newFrame();
 		ImGui.newFrame();
@@ -129,10 +90,7 @@ public final class ImGuiManager {
 		implGl3.renderDrawData(drawData);
 	}
 
-	// Small always-on window, top-left, unmissable bright colors — proves
-	// the ImGui render pipeline itself is alive independent of the
-	// Shift-key toggle. Also has a manual toggle button so the full overlay
-	// can be opened without relying on the keybind at all while debugging.
+
 	private static void drawDebugWindow() {
 		ImGui.setNextWindowPos(20, 20, imgui.flag.ImGuiCond.Always);
 		ImGui.setNextWindowBgAlpha(1.0f);

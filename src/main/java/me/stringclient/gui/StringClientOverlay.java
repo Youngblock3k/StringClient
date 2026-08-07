@@ -1,9 +1,10 @@
-package me.stringclient.client.gui;
+package me.stringclient.gui;
 
 import com.google.gson.JsonObject;
-import me.stringclient.client.LauncherConfig;
-import me.stringclient.client.ModToggleRegistry;
-import me.stringclient.client.OverlayState;
+import me.stringclient.StringClient;
+import me.stringclient.module.Module;
+import me.stringclient.util.LauncherConfig;
+import me.stringclient.util.OverlayState;
 import imgui.ImGui;
 import imgui.flag.ImGuiCol;
 import imgui.flag.ImGuiWindowFlags;
@@ -11,13 +12,7 @@ import imgui.type.ImBoolean;
 
 import java.util.Map;
 
-/**
- * The overlay itself: a themed ImGui window with Mods / HUD Editor /
- * Cosmetics tabs. Layout takes cues from client-mod-style menus (left tab
- * rail, toggle rows, card-style sections) without copying any specific
- * client's exact assets — see the design mockup in the PR/session notes for
- * the reference layout this was built from.
- */
+
 public class StringClientOverlay {
 	private enum Tab { MODS, HUD, COSMETICS }
 
@@ -73,11 +68,7 @@ public class StringClientOverlay {
 		ImGui.endGroup();
 	}
 
-	/**
-	 * Diamond brand mark drawn on the window draw list (no image asset —
-	 * imgui-java has no bundled image loader here), echoing the watermark's
-	 * diamond icon so the in-menu logo and the persistent HUD chip match.
-	 */
+
 	private void drawLogoMark() {
 		float size = 28f;
 		imgui.ImVec2 cursor = ImGui.getCursorScreenPos();
@@ -119,15 +110,14 @@ public class StringClientOverlay {
 	private void drawModsTab() {
 		ImGui.textColored(ThemeColors.TEXT_DIM[0], ThemeColors.TEXT_DIM[1], ThemeColors.TEXT_DIM[2], ThemeColors.TEXT_DIM[3], "LOADED CLIENT MODS");
 		ImGui.spacing();
-		for (Map.Entry<String, ModToggleRegistry.Entry> e : ModToggleRegistry.all().entrySet()) {
-			ModToggleRegistry.Entry entry = e.getValue();
-			panelBegin(e.getKey());
-			ImGui.text(entry.name());
-			ImGui.textColored(ThemeColors.TEXT_DIM[0], ThemeColors.TEXT_DIM[1], ThemeColors.TEXT_DIM[2], ThemeColors.TEXT_DIM[3], entry.description());
+		for (Module m : StringClient.moduleManager.mods) {
+			panelBegin(m.name);
+			ImGui.text(m.name);
+			ImGui.textColored(ThemeColors.TEXT_DIM[0], ThemeColors.TEXT_DIM[1], ThemeColors.TEXT_DIM[2], ThemeColors.TEXT_DIM[3], m.description);
 			ImGui.sameLine(ImGui.getWindowWidth() - 70);
-			ImBoolean on = new ImBoolean(entry.getter().getAsBoolean());
-			if (ImGui.checkbox("##" + e.getKey(), on)) {
-				entry.setter().accept(on.get());
+			ImBoolean on = new ImBoolean(m.enabled);
+			if (ImGui.checkbox("##" + m.name, on)) {
+				m.enabled = (on.get());
 			}
 			panelEnd();
 		}

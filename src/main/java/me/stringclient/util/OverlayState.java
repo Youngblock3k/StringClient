@@ -1,4 +1,4 @@
-package me.stringclient.client;
+package me.stringclient.util;
 
 /**
  * Single source of truth for whether the ImGui overlay is currently open.
@@ -6,10 +6,7 @@ package me.stringclient.client;
  */
 public final class OverlayState {
 	private static volatile boolean open = false;
-	// Set true the moment the overlay is opened via the Left Shift key —
-	// StringClientOverlay consumes this once to jump straight to the HUD
-	// Editor tab, then clears it, so re-opening later (or switching tabs
-	// manually) doesn't keep forcing you back to HUD Editor.
+
 	private static volatile boolean jumpToHudEditor = false;
 
 	private OverlayState() {}

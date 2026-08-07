@@ -1,10 +1,6 @@
-package me.stringclient.client.gui;
+package me.stringclient.gui;
 
-/**
- * Color palette lifted directly from the Electron launcher's theme (src/App.tsx
- * inline styles, src/index.css). Keep this in sync if the launcher theme
- * changes — this is the single place the overlay's look is defined.
- */
+
 public final class ThemeColors {
 	private ThemeColors() {}
 

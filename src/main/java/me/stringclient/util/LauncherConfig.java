@@ -1,4 +1,4 @@
-package me.stringclient.client;
+package me.stringclient.util;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -11,16 +11,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
-/**
- * Shared config directory this mod uses to talk to the String Client
- * launcher — matches DIRS.config in the launcher's main.js
- * (path.join(app.getPath('userData'), 'String Client', 'config')).
- *
- * hud-layout.json is owned entirely by this mod now (the HUD Editor lives in
- * the in-game overlay, not the launcher) — this class both reads and writes
- * it. cosmetics.json is owned by the launcher's Profile tab (cape selection);
- * this mod only reads it.
- */
 public final class LauncherConfig {
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 

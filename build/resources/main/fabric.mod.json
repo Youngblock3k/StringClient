@@ -11,10 +11,7 @@
   "environment": "client",
   "entrypoints": {
     "client": [
-      "me.stringclient.client.StringclientClient"
-    ],
-    "main": [
-      "me.stringclient.Stringclient"
+      "me.stringclient.StringClient"
     ]
   },
   "mixins": [

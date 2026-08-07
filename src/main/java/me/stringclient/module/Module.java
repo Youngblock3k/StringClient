@@ -1,0 +1,26 @@
+package me.stringclient.module;
+
+import net.minecraft.client.MinecraftClient;
+
+public class Module {
+    public String name;
+    public String description;
+    public boolean enabled;
+
+    protected MinecraftClient mc = MinecraftClient.getInstance();
+
+
+    public Module(String name, String description) {
+        this.name = name;
+        this.description = description;
+        this.enabled = false;
+    }
+
+    public void onTick() {
+
+    }
+
+    public void onKey(int key, int scancode, int modifiers) {
+
+    }
+}

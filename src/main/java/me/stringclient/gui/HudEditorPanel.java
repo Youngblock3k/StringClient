@@ -1,4 +1,4 @@
-package me.stringclient.client.gui;
+package me.stringclient.gui;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -6,17 +6,12 @@ import com.google.gson.JsonObject;
 import imgui.ImDrawList;
 import imgui.ImGui;
 import imgui.ImVec2;
-import me.stringclient.client.LauncherConfig;
+import me.stringclient.util.LauncherConfig;
 
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * The in-game HUD Editor: a mini preview of the game screen with draggable
- * boxes for each HUD element. Positions persist to hud-layout.json (the same
- * file the launcher used to write before the HUD Editor moved in-game) so a
- * future HUD render hook can read them at the coordinates chosen here.
- */
+
 public class HudEditorPanel {
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 

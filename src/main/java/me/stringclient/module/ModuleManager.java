@@ -1,0 +1,42 @@
+package me.stringclient.module;
+
+import me.stringclient.module.impl.ToggleSprint;
+
+import java.util.ArrayList;
+
+public class ModuleManager {
+    public static ArrayList<Module> mods  = new ArrayList<>();
+
+    public ModuleManager() {
+        mods.add(new ToggleSprint());
+    }
+
+
+    public <T extends Module> T get(Class<T> clazz) {
+        for (Module m : mods) {
+            if (m.getClass() == clazz) {
+                return clazz.cast(m);
+            }
+        }
+        return null;
+    }
+
+
+
+
+    public void onTick() {
+        for(Module m : mods) {
+            if(m.enabled) {
+                m.onTick();
+            }
+        }
+    }
+
+    public void onKey(int key, int scancode, int modifiers) {
+        for(Module m : mods) {
+            if(m.enabled) {
+                m.onKey(key, scancode, modifiers);
+            }
+        }
+    }
+}

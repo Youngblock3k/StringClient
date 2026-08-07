@@ -1,4 +1,4 @@
-package me.stringclient.client.gui;
+package me.stringclient.gui;
 
 /** One draggable box in the in-game HUD Editor. Positions are percentages of the preview area (0-100). */
 public class HudElement {
