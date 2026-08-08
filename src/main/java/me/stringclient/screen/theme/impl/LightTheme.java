@@ -7,7 +7,7 @@ import java.awt.*;
 public class LightTheme implements Theme {
     @Override
     public Color textColor() {
-        return new Color(0, 0, 0);
+        return new Color(30, 30, 30);
     }
 
     @Override
@@ -17,10 +17,21 @@ public class LightTheme implements Theme {
 
     @Override
     public Color sidebarColor() {
-        return null;
+        return new Color(230, 230, 230);
     }
+
     @Override
     public Color topbarColor() {
-        return null;
+        return new Color(240, 240, 240);
+    }
+
+    @Override
+    public Color buttonColor() {
+        return new Color(245, 245, 245);
+    }
+
+    @Override
+    public Color hoveredColor() {
+        return new Color(100, 200, 0);
     }
 }

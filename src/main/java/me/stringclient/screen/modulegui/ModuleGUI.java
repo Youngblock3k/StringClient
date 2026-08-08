@@ -22,9 +22,7 @@ public class ModuleGUI extends Screen {
         int centerX = this.width / 2;
         int centerY = this.height / 2;
         context.fill(centerX- menuWidth, centerY - menuHeight, centerX + menuWidth, centerY + menuHeight, StringClient.themeManager.selectedTheme.panelColor().getRGB());
-
         context.fill(centerX-menuWidth, centerY - menuHeight, centerX - menuWidth + sidebarWidth, centerY + menuHeight, StringClient.themeManager.selectedTheme.sidebarColor().getRGB());
-
         context.fill(centerX-menuWidth, centerY - menuHeight, centerX + menuWidth, centerY - menuHeight + topbarHeight, StringClient.themeManager.selectedTheme.topbarColor().getRGB());
 
         context.drawText(MinecraftClient.getInstance().textRenderer, "String Client", centerX- menuWidth + 5, centerY - menuHeight + topbarHeight / 2 - MinecraftClient.getInstance().textRenderer.fontHeight / 2, StringClient.themeManager.selectedTheme.textColor().getRGB(), false);

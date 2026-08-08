@@ -1,6 +1,7 @@
 package me.stringclient;
 
 import me.stringclient.module.ModuleManager;
+import me.stringclient.screen.hudeditor.HUDEditor;
 import me.stringclient.screen.modulegui.ModuleGUI;
 import me.stringclient.screen.theme.ThemeManager;
 import me.stringclient.util.Watermark;
@@ -55,7 +56,7 @@ public class StringClient implements ClientModInitializer {
 		if (!openGui.wasPressed()) return;
 		if (client.player == null) return;
 
-		MinecraftClient.getInstance().setScreen(new ModuleGUI());
+		MinecraftClient.getInstance().setScreen(new HUDEditor());
 
 	}
 }

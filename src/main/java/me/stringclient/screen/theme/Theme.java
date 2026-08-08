@@ -8,4 +8,6 @@ public interface Theme {
     public Color panelColor();
     public Color sidebarColor();
     public Color topbarColor();
+    public Color buttonColor();
+    public Color hoveredColor();
 }

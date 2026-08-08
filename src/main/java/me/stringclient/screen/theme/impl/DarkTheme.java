@@ -24,4 +24,14 @@ public class DarkTheme implements Theme {
     public Color topbarColor() {
         return new Color(25, 25, 25);
     }
+
+    @Override
+    public Color buttonColor() {
+        return new Color(10, 10, 10);
+    }
+
+    @Override
+    public Color hoveredColor() {
+        return new Color(100, 200, 0);
+    }
 }
