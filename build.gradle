@@ -35,15 +35,6 @@ dependencies {
 
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
-    // ImGui Java bindings (LWJGL-backed) — powers the Shift... Right Shift
-    // in-game overlay. Bundled into the mod jar via `include` so users don't
-    // need to separately install it.
-    implementation "io.github.spair:imgui-java-binding:${project.imgui_java_version}"
-    implementation "io.github.spair:imgui-java-lwjgl3:${project.imgui_java_version}"
-    implementation "io.github.spair:imgui-java-natives-windows:${project.imgui_java_version}"
-    include "io.github.spair:imgui-java-binding:${project.imgui_java_version}"
-    include "io.github.spair:imgui-java-lwjgl3:${project.imgui_java_version}"
-    include "io.github.spair:imgui-java-natives-windows:${project.imgui_java_version}"
 }
 
 processResources {

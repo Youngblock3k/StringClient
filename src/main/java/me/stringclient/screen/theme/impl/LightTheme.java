@@ -32,6 +32,6 @@ public class LightTheme implements Theme {
 
     @Override
     public Color hoveredColor() {
-        return new Color(100, 200, 0);
+        return new Color(0, 120, 255);
     }
 }
