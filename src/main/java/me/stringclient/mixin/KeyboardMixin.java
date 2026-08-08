@@ -1,7 +1,6 @@
 package me.stringclient.mixin;
 
 import me.stringclient.StringClient;
-import me.stringclient.util.OverlayState;
 import net.minecraft.client.Keyboard;
 import net.minecraft.client.input.KeyInput;
 import org.lwjgl.glfw.GLFW;
@@ -23,11 +22,5 @@ public class KeyboardMixin {
 		}
 
 		StringClient.moduleManager.onKey(input.key(), input.scancode(), input.modifiers());
-
-		if (input.key() == GLFW.GLFW_KEY_ESCAPE && OverlayState.isOpen()) {
-			STRINGCLIENT_LOG.info("Escape pressed while overlay open — closing.");
-			OverlayState.close();
-			ci.cancel();
-		}
 	}
 }

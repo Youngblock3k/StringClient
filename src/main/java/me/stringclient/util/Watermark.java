@@ -13,7 +13,7 @@ public final class Watermark {
 	private static final int LOGO_TEXTURE_SIZE = 1024;
 
 	private static final int MARGIN = 16;
-	private static final int ICON_SIZE = 36;
+	private static final int ICON_SIZE = 18;
 	private static final int ICON_GAP = 8;
 
 	private static final double TEXT_SCALE = 1;
