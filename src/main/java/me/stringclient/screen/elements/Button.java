@@ -33,7 +33,7 @@ public class Button extends ButtonWidget {
         context.fill(this.getX(), this.getY() + getHeight(), this.getX() + this.getWidth(), (int) (this.getY() + this.getHeight() - animationHeight), StringClient.themeManager.selectedTheme.hoveredColor().getRGB());
         context.disableScissor();
         if(isHovered(mouseX, mouseY, this.getX(), this.getY(), this.getWidth(), this.getHeight())) {
-            RenderUtils.outline(context, this.getX(), this.getY(), this.getWidth(), this.getHeight(), 1, StringClient.themeManager.selectedTheme.buttonColor().brighter().getRGB());
+            RenderUtils.outline(context, this.getX(), this.getY(), this.getWidth(), this.getHeight(), 1, -1);
             if(animationHeight < this.getHeight()) {
                 animationHeight += deltaTicks * ANIMATION_SPEED;
             } else {
