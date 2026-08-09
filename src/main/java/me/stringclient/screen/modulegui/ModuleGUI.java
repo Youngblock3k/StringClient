@@ -25,7 +25,7 @@ public class ModuleGUI extends Screen {
         context.fill(centerX-menuWidth, centerY - menuHeight, centerX - menuWidth + sidebarWidth, centerY + menuHeight, StringClient.themeManager.selectedTheme.sidebarColor().getRGB());
         context.fill(centerX-menuWidth, centerY - menuHeight, centerX + menuWidth, centerY - menuHeight + topbarHeight, StringClient.themeManager.selectedTheme.topbarColor().getRGB());
 
-        context.drawText(MinecraftClient.getInstance().textRenderer, "String Client", centerX- menuWidth + 5, centerY - menuHeight + topbarHeight / 2 - MinecraftClient.getInstance().textRenderer.fontHeight / 2, StringClient.themeManager.selectedTheme.textColor().getRGB(), false);
+        StringClient.fontRenderer.drawString(context, "String Client", centerX- menuWidth + 5, centerY - menuHeight + topbarHeight / 2 - StringClient.fontRenderer.getHeight("String Client") / 2, StringClient.themeManager.selectedTheme.textColor().getRGB());
 
         super.render(context, mouseX, mouseY, deltaTicks);
     }

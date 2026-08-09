@@ -47,7 +47,7 @@ public class Button extends ButtonWidget {
             }
         }
 
-        context.drawText(MinecraftClient.getInstance().textRenderer, this.getMessage(), this.getX() + this.getWidth() / 2 - MinecraftClient.getInstance().textRenderer.getWidth(this.getMessage()) / 2, this.getY() + this.getHeight() / 2 - MinecraftClient.getInstance().textRenderer.fontHeight / 2, StringClient.themeManager.selectedTheme.textColor().getRGB(), false);
+        StringClient.fontRenderer.drawString(context, this.getMessage().getString(), this.getX() + this.getWidth() / 2 - StringClient.fontRenderer.getWidth(this.getMessage().getString()) / 2, this.getY() + this.getHeight() / 2 - StringClient.fontRenderer.getHeight(this.getMessage().getString()) / 2, StringClient.themeManager.selectedTheme.textColor().getRGB());
     }
 
 

@@ -27,7 +27,7 @@ public class DarkTheme implements Theme {
 
     @Override
     public Color buttonColor() {
-        return new Color(10, 10, 10);
+        return new Color(20, 20, 20);
     }
 
     @Override

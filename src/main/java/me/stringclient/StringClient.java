@@ -5,6 +5,7 @@ import me.stringclient.screen.hudeditor.HUDEditor;
 import me.stringclient.screen.modulegui.ModuleGUI;
 import me.stringclient.screen.theme.ThemeManager;
 import me.stringclient.util.Watermark;
+import me.stringclient.util.font.FontRenderer;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
@@ -18,6 +19,10 @@ import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import java.awt.*;
+import java.io.IOException;
+import java.util.Objects;
 
 public class StringClient implements ClientModInitializer {
 	private static final Logger LOGGER = LoggerFactory.getLogger("StringClient");
@@ -34,9 +39,20 @@ public class StringClient implements ClientModInitializer {
 	public static ModuleManager moduleManager;
 	public static ThemeManager themeManager;
 
+	public static FontRenderer fontRenderer;
+
 	@Override
 	public void onInitializeClient() {
-		themeManager = new ThemeManager();
+
+        try {
+            fontRenderer = new FontRenderer(Font.createFont(Font.TRUETYPE_FONT, Objects.requireNonNull(this.getClass().getClassLoader().getResourceAsStream("assets/stringclient/font/roboto.ttf"))), 9);
+        } catch (FontFormatException e) {
+            throw new RuntimeException(e);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+        themeManager = new ThemeManager();
 		moduleManager = new ModuleManager();
 
 		ClientTickEvents.START_CLIENT_TICK.register((client) -> {
