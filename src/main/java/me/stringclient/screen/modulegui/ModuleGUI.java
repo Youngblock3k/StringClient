@@ -1,6 +1,7 @@
 package me.stringclient.screen.modulegui;
 
 import me.stringclient.StringClient;
+import me.stringclient.screen.elements.SettingsButton;
 import me.stringclient.screen.elements.ThemeCheckbox;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
@@ -20,6 +21,7 @@ public class ModuleGUI extends Screen {
     @Override
     protected void init() {
         this.addDrawableChild(new ThemeCheckbox(this.width / 2 - this.menuWidth + 5, (int) (this.height / 2 - this.menuHeight + StringClient.fontRenderer.getHeight("S") / 2), 20));
+        this.addDrawableChild(new SettingsButton((int) (this.width / 2 + this.menuWidth - StringClient.icons.getWidth(SettingsButton.cog) - 5), (int) (this.height / 2 - this.menuHeight + StringClient.fontRenderer.getHeight("S") / 2)));
         super.init();
     }
 
