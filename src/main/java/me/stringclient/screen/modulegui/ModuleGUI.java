@@ -24,7 +24,7 @@ public class ModuleGUI extends Screen {
     private static final int PADDING = 6;
 
     public ModuleGUI() {
-        super(Text.of("ModuleGUI"));
+        super(Text.of("Module GUI"));
     }
 
     @Override
@@ -82,7 +82,10 @@ public class ModuleGUI extends Screen {
     }
 
 
-
+    @Override
+    public void renderBackground(DrawContext context, int mouseX, int mouseY, float deltaTicks) {
+        //super.renderBackground(context, mouseX, mouseY, deltaTicks);
+    }
 
     @Override
     public boolean mouseClicked(Click click, boolean doubled) {

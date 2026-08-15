@@ -10,12 +10,24 @@ public class FPS extends HudModule {
     public FPS() {
         super("FPS", "Displays FPS");
     }
+    String string = "";
 
     @Override
     public void render(DrawContext context, RenderTickCounter tickCounter) {
         if(Utils.canUpdate()) {
-            context.drawTextWithShadow(mc.textRenderer, String.valueOf(mc.getCurrentFps()) + " FPS", this.getX(), this.getY(), -1);
+            string = String.valueOf(mc.getCurrentFps()) + " FPS";
+            context.drawTextWithShadow(mc.textRenderer, string, this.getX(), this.getY(), -1);
         }
         super.render(context, tickCounter);
+    }
+
+    @Override
+    public int getWidth() {
+        return mc.textRenderer.getWidth(string);
+    }
+
+    @Override
+    public int getHeight() {
+        return 9;
     }
 }

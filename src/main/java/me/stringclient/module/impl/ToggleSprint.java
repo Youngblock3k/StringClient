@@ -18,14 +18,12 @@ public class ToggleSprint extends HudModule {
     @Override
     public void render(DrawContext context, RenderTickCounter tickCounter) {
         if(Utils.canUpdate()) {
-            if(sprinting) {
+            if(keyDown) {
+                string = "Sprinting (Key Held)";
+            } else if(sprinting) {
                 string = "Sprinting (Toggled)";
             } else if(mc.player.isSprinting()) {
-                if(keyDown) {
-                    string = "Sprinting (Key Held)";
-                } else {
-                    string = "Sprinting (Vanilla)";
-                }
+                string = "Sprinting (Vanilla)";
             } else {
                 string = "";
             }
@@ -59,5 +57,15 @@ public class ToggleSprint extends HudModule {
             keyDown = false;
         }
         super.onKeyUp(key, scancode, modifiers);
+    }
+
+    @Override
+    public int getWidth() {
+        return mc.textRenderer.getWidth(string);
+    }
+
+    @Override
+    public int getHeight() {
+        return 9;
     }
 }
