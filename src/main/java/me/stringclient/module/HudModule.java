@@ -1,10 +1,13 @@
 package me.stringclient.module;
 
+import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.render.RenderTickCounter;
+
 public class HudModule extends Module {
-    public int x;
-    public int y;
-    public int width;
-    public int height;
+    public int x = 0;
+    public int y = 0;
+    public int width = 50;
+    public int height = 10;
 
     public HudModule(String name, String description) {
         super(name, description);
@@ -25,4 +28,6 @@ public class HudModule extends Module {
     public int getY() {
         return y;
     }
+
+    public void render(DrawContext context, RenderTickCounter tickCounter) {}
 }

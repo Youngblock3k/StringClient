@@ -23,4 +23,8 @@ public class Module {
     public void onKey(int key, int scancode, int modifiers) {
 
     }
+
+    public void onKeyUp(int key, int scancode, int modifiers) {
+
+    }
 }

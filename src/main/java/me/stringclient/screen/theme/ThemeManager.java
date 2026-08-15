@@ -15,4 +15,12 @@ public class ThemeManager {
 
 
     }
+
+    public void toggle() {
+        if(selectedTheme instanceof DarkTheme) {
+            selectedTheme = new LightTheme();
+        } else {
+            selectedTheme = new DarkTheme();
+        }
+    }
 }

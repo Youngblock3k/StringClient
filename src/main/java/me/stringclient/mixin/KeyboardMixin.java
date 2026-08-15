@@ -18,6 +18,7 @@ public class KeyboardMixin {
 	@Inject(method = "onKey", at = @At("HEAD"), cancellable = true)
 	private void stringclient$onKey(long window, int action, KeyInput input, CallbackInfo ci) {
 		if (action != GLFW.GLFW_PRESS) {
+			StringClient.moduleManager.onKeyUp(input.key(), input.scancode(), input.modifiers());
 			return;
 		}
 

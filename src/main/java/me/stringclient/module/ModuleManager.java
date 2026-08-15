@@ -39,4 +39,12 @@ public class ModuleManager {
             }
         }
     }
+
+    public void onKeyUp(int key, int scancode, int modifiers) {
+        for(Module m : mods) {
+            if(m.enabled) {
+                m.onKeyUp(key, scancode, modifiers);
+            }
+        }
+    }
 }

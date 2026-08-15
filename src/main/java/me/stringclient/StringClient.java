@@ -1,5 +1,7 @@
 package me.stringclient;
 
+import me.stringclient.module.HudModule;
+import me.stringclient.module.Module;
 import me.stringclient.module.ModuleManager;
 import me.stringclient.screen.hudeditor.HUDEditor;
 import me.stringclient.screen.modulegui.ModuleGUI;
@@ -9,6 +11,8 @@ import me.stringclient.util.font.FontRenderer;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.GameMenuScreen;
@@ -40,12 +44,14 @@ public class StringClient implements ClientModInitializer {
 	public static ThemeManager themeManager;
 
 	public static FontRenderer fontRenderer;
+	public static FontRenderer icons;
 
 	@Override
 	public void onInitializeClient() {
 
         try {
-            fontRenderer = new FontRenderer(Font.createFont(Font.TRUETYPE_FONT, Objects.requireNonNull(this.getClass().getClassLoader().getResourceAsStream("assets/stringclient/font/roboto.ttf"))), 9);
+			fontRenderer = new FontRenderer(Font.createFont(Font.TRUETYPE_FONT, Objects.requireNonNull(this.getClass().getClassLoader().getResourceAsStream("assets/stringclient/font/roboto.ttf"))), 9);
+			icons = new FontRenderer(Font.createFont(Font.TRUETYPE_FONT, Objects.requireNonNull(this.getClass().getClassLoader().getResourceAsStream("assets/stringclient/font/lucide.ttf"))), 8);
         } catch (FontFormatException e) {
             throw new RuntimeException(e);
         } catch (IOException e) {
@@ -65,6 +71,14 @@ public class StringClient implements ClientModInitializer {
 			ScreenEvents.afterRender(screen).register((s, drawContext, mouseX, mouseY, tickDelta) ->
 				Watermark.render(drawContext, scaledWidth, scaledHeight));
 		});
+
+		HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, Identifier.of("stringclient", "before_chat"), ((drawContext, renderTickCounter) -> {
+			for(Module m : moduleManager.mods) {
+				if(m instanceof HudModule h) {
+					h.render(drawContext, renderTickCounter);
+				}
+			}
+		}));
 	}
 
 	private void handleOverlayToggleKey(MinecraftClient client) {
