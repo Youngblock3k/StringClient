@@ -40,12 +40,18 @@ public class SettingsButton extends ButtonWidget {
         }
         Color color = StringClient.themeManager.selectedTheme.textColor();
         if(StringClient.themeManager.selectedTheme instanceof DarkTheme) {
-            StringClient.icons.drawString(context, cog, this.getX(), this.getY(), new Color((int) (color.getRed() - alpha), (int) (color.getGreen() - alpha), (int) (color.getBlue() - alpha)).getRGB());
+            StringClient.icons.drawString(context, cog, this.getX(), this.getY(), new Color(normalize((int) (color.getRed() - alpha)), normalize((int) (color.getGreen() - alpha)), normalize((int) (color.getBlue() - alpha))).getRGB());
         } else {
-            StringClient.icons.drawString(context, cog, this.getX(), this.getY(), new Color((int) (color.getRed() + alpha), (int) (color.getGreen() + alpha), (int) (color.getBlue() + alpha)).getRGB());
+            StringClient.icons.drawString(context, cog, this.getX(), this.getY(), new Color(normalize((int) (color.getRed() + alpha)),  normalize((int) (color.getGreen() + alpha)), normalize((int) (color.getBlue() + alpha))).getRGB());
         }
     }
 
+    public int normalize(int color) {
+        int newColor = color;
+        newColor = Math.min(255, newColor);
+        newColor = Math.max(0, newColor);
+        return  newColor;
+    }
     @Override
     public int getWidth() {
         return (int) StringClient.icons.getWidth(cog);

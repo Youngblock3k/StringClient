@@ -75,7 +75,9 @@ public class StringClient implements ClientModInitializer {
 		HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, Identifier.of("stringclient", "before_chat"), ((drawContext, renderTickCounter) -> {
 			for(Module m : moduleManager.mods) {
 				if(m instanceof HudModule h) {
-					h.render(drawContext, renderTickCounter);
+					if(h.enabled) {
+						h.render(drawContext, renderTickCounter);
+					}
 				}
 			}
 		}));

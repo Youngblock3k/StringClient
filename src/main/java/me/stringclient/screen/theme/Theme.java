@@ -6,7 +6,7 @@ public interface Theme {
 
     public Color textColor();
     public Color panelColor();
-    public Color sidebarColor();
+    public Color modulePanelColor();
     public Color topbarColor();
     public Color buttonColor();
     public Color hoveredColor();

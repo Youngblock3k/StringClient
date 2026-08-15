@@ -1,5 +1,7 @@
 package me.stringclient.module;
 
+import me.stringclient.module.impl.CPS;
+import me.stringclient.module.impl.FPS;
 import me.stringclient.module.impl.ToggleSprint;
 
 import java.util.ArrayList;
@@ -9,6 +11,8 @@ public class ModuleManager {
 
     public ModuleManager() {
         mods.add(new ToggleSprint());
+        mods.add(new FPS());
+        mods.add(new CPS());
     }
 
 

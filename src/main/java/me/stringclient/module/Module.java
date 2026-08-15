@@ -27,4 +27,8 @@ public class Module {
     public void onKeyUp(int key, int scancode, int modifiers) {
 
     }
+
+    public void toggle() {
+        this.enabled = !enabled;
+    }
 }

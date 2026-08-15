@@ -18,18 +18,19 @@ public class ToggleSprint extends HudModule {
     @Override
     public void render(DrawContext context, RenderTickCounter tickCounter) {
         if(Utils.canUpdate()) {
-            if(mc.player.isSprinting()) {
+            if(sprinting) {
+                string = "Sprinting (Toggled)";
+            } else if(mc.player.isSprinting()) {
                 if(keyDown) {
                     string = "Sprinting (Key Held)";
                 } else {
-                    if(sprinting) {
-                        string = "Sprinting (Toggled)";
-                    } else {
-                        string = "Sprinting (Vanilla)";
-                    }
+                    string = "Sprinting (Vanilla)";
                 }
+            } else {
+                string = "";
             }
         }
+        context.drawTextWithShadow(mc.textRenderer, string, this.getX(), this.getY(), -1);
         super.render(context, tickCounter);
     }
 

@@ -16,7 +16,7 @@ public class LightTheme implements Theme {
     }
 
     @Override
-    public Color sidebarColor() {
+    public Color modulePanelColor() {
         return new Color(230, 230, 230);
     }
 

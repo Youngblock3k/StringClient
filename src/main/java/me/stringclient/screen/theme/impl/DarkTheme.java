@@ -16,7 +16,7 @@ public class DarkTheme implements Theme {
     }
 
     @Override
-    public Color sidebarColor() {
+    public Color modulePanelColor() {
         return new Color(20, 20, 20);
     }
 
@@ -27,7 +27,7 @@ public class DarkTheme implements Theme {
 
     @Override
     public Color buttonColor() {
-        return new Color(20, 20, 20);
+        return new Color(25, 25, 25);
     }
 
     @Override
