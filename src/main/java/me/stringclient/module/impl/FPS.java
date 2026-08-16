@@ -8,7 +8,8 @@ import net.minecraft.client.render.RenderTickCounter;
 
 public class FPS extends HudModule {
     public FPS() {
-        super("FPS", "Displays FPS");
+        super("FPS", "Displays FPS.");
+        icon = "\uE66A";
     }
     String string = "";
 

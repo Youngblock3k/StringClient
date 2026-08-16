@@ -45,6 +45,7 @@ public class StringClient implements ClientModInitializer {
 
 	public static FontRenderer fontRenderer;
 	public static FontRenderer icons;
+	public static FontRenderer iconsBig;
 
 	@Override
 	public void onInitializeClient() {
@@ -52,6 +53,7 @@ public class StringClient implements ClientModInitializer {
         try {
 			fontRenderer = new FontRenderer(Font.createFont(Font.TRUETYPE_FONT, Objects.requireNonNull(this.getClass().getClassLoader().getResourceAsStream("assets/stringclient/font/roboto.ttf"))), 9);
 			icons = new FontRenderer(Font.createFont(Font.TRUETYPE_FONT, Objects.requireNonNull(this.getClass().getClassLoader().getResourceAsStream("assets/stringclient/font/lucide.ttf"))), 8);
+			iconsBig = new FontRenderer(Font.createFont(Font.TRUETYPE_FONT, Objects.requireNonNull(this.getClass().getClassLoader().getResourceAsStream("assets/stringclient/font/lucide.ttf"))), 16);
         } catch (FontFormatException e) {
             throw new RuntimeException(e);
         } catch (IOException e) {

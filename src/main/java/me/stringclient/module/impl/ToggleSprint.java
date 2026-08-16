@@ -9,7 +9,8 @@ import net.minecraft.client.render.RenderTickCounter;
 
 public class ToggleSprint extends HudModule {
     public ToggleSprint() {
-        super("Toggle Sprint", "Toggles sprint");
+        super("Toggle Sprint", "Toggles sprint.");
+        icon = "\uE6DB";
     }
     boolean sprinting = false;
     boolean keyDown = false;

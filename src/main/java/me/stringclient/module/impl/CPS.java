@@ -8,7 +8,8 @@ import java.util.ArrayList;
 
 public class CPS extends HudModule {
     public CPS() {
-        super("CPS", "Displays CPS");
+        super("CPS", "Displays CPS.");
+        icon = "\uE28E";
     }
     private ArrayList<Long> clicks = new ArrayList<>();
     private ArrayList<Long> rightClicks = new ArrayList<>();

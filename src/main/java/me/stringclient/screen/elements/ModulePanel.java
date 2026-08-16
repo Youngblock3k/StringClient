@@ -4,6 +4,7 @@ import me.stringclient.StringClient;
 import me.stringclient.module.Module;
 import me.stringclient.screen.modulegui.ModuleSettingsGUI;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gl.RenderPipelines;
 import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.Drawable;
@@ -13,6 +14,7 @@ import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.text.MutableText;
 import net.minecraft.text.Text;
 
+import java.awt.*;
 import java.util.function.Supplier;
 
 public class ModulePanel implements Drawable, Element {
@@ -62,9 +64,16 @@ public class ModulePanel implements Drawable, Element {
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float deltaTicks) {
         context.fill(x, y, x + width, y + height, StringClient.themeManager.selectedTheme.modulePanelColor().getRGB());
+        float availableHeight = (this.height - BUTTON_HEIGHT * 2 - StringClient.fontRenderer.getHeight(module.name) - 4);
 
+        float iconX = this.x + (float) this.width / 2 - StringClient.iconsBig.getWidth(module.icon) / 2;
+        float iconY = this.y + availableHeight / 2 - StringClient.iconsBig.getHeight(module.icon) / 2;
 
-        StringClient.fontRenderer.drawString(context, module.name, this.x + this.width / 2 - StringClient.fontRenderer.getWidth(module.name) / 2, this.y + this.height - BUTTON_HEIGHT * 2 - StringClient.fontRenderer.getHeight(module.name) - 4, StringClient.themeManager.selectedTheme.textColor().getRGB());
+        context.getMatrices().pushMatrix();
+        StringClient.iconsBig.drawString(context, module.icon, (int)iconX, (int)iconY, StringClient.themeManager.selectedTheme.textColor().getRGB());
+        context.getMatrices().popMatrix();
+
+        StringClient.fontRenderer.drawString(context, module.name, this.x + (float) this.width / 2 - StringClient.fontRenderer.getWidth(module.name) / 2, this.y + this.height - BUTTON_HEIGHT * 2 - StringClient.fontRenderer.getHeight(module.name) - 4, StringClient.themeManager.selectedTheme.textColor().getRGB());
 
         enableButton.setMessage(Text.of(module.enabled ? "ON" : "OFF"));
 

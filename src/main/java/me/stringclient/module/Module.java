@@ -6,6 +6,7 @@ public class Module {
     public String name;
     public String description;
     public boolean enabled;
+    public String icon;
 
     protected MinecraftClient mc = MinecraftClient.getInstance();
 
