@@ -5,7 +5,7 @@
 	"name": "String Client UI",
 	"description": "Compose buttons for String Client.",
 	"authors": ["String Client"],
-	"license": "MIT",
+	"license": "LicenseRef-StringClient-Proprietary",
 	"environment": "client",
 	"depends": { "fabricloader": ">=0.20.1", "minecraft": "${minecraft}" },
 	"icon": "assets/stringclient-ui/icon.png"

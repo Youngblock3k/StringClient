@@ -7,7 +7,7 @@
 	"authors": [
 		"String Client"
 	],
-	"license": "MIT",
+	"license": "LicenseRef-StringClient-Proprietary",
 	"environment": "client",
 	"mixins": ["stringclient-core.mixins.json"],
 	"entrypoints": {

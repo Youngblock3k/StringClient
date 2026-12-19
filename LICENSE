@@ -1,0 +1,62 @@
+STRING CLIENT PROPRIETARY LICENSE
+Version 1.0
+
+Copyright (c) 2026 Youngblock2k (GameStudios). All rights reserved.
+
+This licence covers String Client: the source code, compiled files, artwork,
+textures, cosmetics, user interface designs, text and every other file in this
+repository (the "Software"). The Software is proprietary. It is not open source.
+
+1. NO LICENCE IS GRANTED
+No right to use the source code is granted by publishing it, sharing it or
+giving someone access to it. Any right not expressly granted in writing by the
+copyright holder is reserved.
+
+2. WHAT YOU MAY DO
+You may install and run official builds of the Software, released by the
+copyright holder, for your own personal, non-commercial play.
+
+3. WHAT YOU MAY NOT DO
+Without prior written permission from the copyright holder, you may not:
+  a. copy, reproduce or mirror the Software or any part of it;
+  b. modify, adapt, translate or create derivative works from it;
+  c. distribute, publish, upload, share or re-host it;
+  d. sell, rent, sublicense or use it for any commercial purpose;
+  e. decompile, disassemble or reverse engineer it, except where the law gives
+     you that right and it cannot be waived;
+  f. reuse its code, artwork or designs in another client, mod, website or
+     product;
+  g. use it to train machine learning models;
+  h. remove or alter copyright or licence notices.
+
+4. NAME AND BRAND
+"String Client", "StringClient", the String logo and the look of its cosmetics
+may not be used without written permission, including in any way that suggests
+a connection with or endorsement by the copyright holder.
+
+5. CONTRIBUTIONS
+If you submit code or other material to the Software, you confirm it is yours to
+give and you grant the copyright holder a perpetual, worldwide, royalty-free,
+irrevocable right to use, change, license and distribute it.
+
+6. TERMINATION
+Any permission under this licence ends immediately if you break it. You must
+then delete every copy of the Software in your possession.
+
+7. THIRD-PARTY MATERIAL
+Third-party material stays under its own owner's licence, and nothing here
+limits the rights those licences give. This includes:
+  - the Inter font, SIL Open Font License 1.1;
+  - the Gradle wrapper and Jetpack Compose libraries, Apache License 2.0;
+  - Fabric Loader and Fabric API, under their respective licences;
+  - Minecraft, which belongs to Mojang AB and Microsoft.
+String Client is not affiliated with or endorsed by Mojang or Microsoft.
+
+8. NO WARRANTY AND LIMIT OF LIABILITY
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NON-INFRINGEMENT. TO THE FULLEST EXTENT PERMITTED BY LAW, THE COPYRIGHT HOLDER
+IS NOT LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE
+SOFTWARE OR ITS USE.
+
+For permission requests, contact the copyright holder through stringclient.com.
