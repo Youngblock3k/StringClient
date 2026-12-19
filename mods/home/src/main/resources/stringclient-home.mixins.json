@@ -1,0 +1,7 @@
+{
+	"required": false,
+	"package": "com.stringclient.home.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": ["LoadingOverlayMixin", "MinecraftAccessor"],
+	"injectors": { "defaultRequire": 0 }
+}

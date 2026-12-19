@@ -1,0 +1,25 @@
+{
+	"schemaVersion": 1,
+	"id": "stringclient-clock",
+	"version": "${version}",
+	"name": "String Client Clock",
+	"description": "The time on your computer, so you never lose track of it in game.",
+	"authors": [
+		"String Client"
+	],
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.stringclient.clock.ClockMod"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${minecraft}",
+		"java": ">=21",
+		"fabric-api": "*",
+		"stringclient-core": "*"
+	},
+	"icon": "assets/stringclient-clock/icon.png"
+}

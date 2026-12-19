@@ -1,0 +1,14 @@
+// String Client Home: the home screen that replaces the title screen.
+dependencies {
+	implementation project(path: ':core', configuration: 'namedElements')
+	implementation project(path: ':ui', configuration: 'namedElements')
+}
+
+loom {
+	accessWidenerPath = file('src/main/resources/stringclient-home.accesswidener')
+	mods {
+		"stringclient-core" { sourceSet project(':core').sourceSets.main }
+		"stringclient-home" { sourceSet sourceSets.main }
+		"stringclient-ui" { sourceSet project(':ui').sourceSets.main }
+	}
+}

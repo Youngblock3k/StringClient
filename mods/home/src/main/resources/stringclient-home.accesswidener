@@ -1,0 +1,5 @@
+accessWidener v2 named
+# read the joining status and the loading progress so the StringClient screens can show them
+accessible field net/minecraft/client/gui/screens/ConnectScreen status Lnet/minecraft/network/chat/Component;
+accessible field net/minecraft/client/gui/screens/LevelLoadingScreen smoothedProgress F
+accessible field net/minecraft/client/gui/components/AbstractSliderButton value D

@@ -1,0 +1,44 @@
+// String Client UI: JetBrains Compose, rendered off screen and handed to Minecraft as pixels.
+plugins {
+	id 'org.jetbrains.kotlin.jvm' version '2.4.21'
+	id 'org.jetbrains.kotlin.plugin.compose' version '2.4.21'
+}
+
+repositories {
+	mavenCentral()
+	google()
+}
+
+configurations { bundle }
+
+dependencies {
+	bundle 'org.jetbrains.compose.ui:ui-desktop:1.12.2'
+	bundle 'org.jetbrains.compose.foundation:foundation-desktop:1.12.2'
+	implementation configurations.bundle.dependencies
+}
+
+// Skiko is the native drawing library behind Compose; it needs the Windows binary.
+def skiko = configurations.bundle.copy().resolvedConfiguration.resolvedArtifacts.find { it.moduleVersion.id.name == 'skiko-awt' }
+if (skiko != null) {
+	def native_ = "org.jetbrains.skiko:skiko-awt-runtime-windows-x64:${skiko.moduleVersion.id.version}"
+	dependencies { bundle native_; implementation native_ }
+}
+
+// Ship every library inside the mod jar so players install nothing extra.
+configurations.bundle.copy().resolvedConfiguration.resolvedArtifacts.each {
+	def id = it.moduleVersion.id
+	dependencies.include "${id.group}:${id.name}:${id.version}" + (it.classifier ? ":${it.classifier}" : '')
+}
+
+kotlin {
+	compilerOptions { jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21 }
+}
+
+// Draws the buttons to a PNG without starting Minecraft.
+tasks.register('preview', JavaExec) {
+	classpath = sourceSets.main.runtimeClasspath
+	mainClass = 'com.stringclient.ui.PreviewKt'
+	jvmArgs '-Djava.awt.headless=true', '--enable-native-access=ALL-UNNAMED'
+	args = [project.findProperty('out') ?: "${buildDir}/preview.png", project.findProperty('art') ?: ".",
+		project.findProperty('w') ?: "1280", project.findProperty('h') ?: "720"]
+}

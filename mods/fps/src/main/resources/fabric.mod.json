@@ -1,0 +1,25 @@
+{
+	"schemaVersion": 1,
+	"id": "stringclient-fps",
+	"version": "${version}",
+	"name": "String Client FPS",
+	"description": "How many frames per second you are getting, as a small readout you can place anywhere.",
+	"authors": [
+		"String Client"
+	],
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.stringclient.fps.FpsMod"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${minecraft}",
+		"java": ">=21",
+		"fabric-api": "*",
+		"stringclient-core": "*"
+	},
+	"icon": "assets/stringclient-fps/icon.png"
+}

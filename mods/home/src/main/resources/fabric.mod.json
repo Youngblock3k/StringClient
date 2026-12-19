@@ -1,0 +1,28 @@
+{
+	"schemaVersion": 1,
+	"id": "stringclient-home",
+	"version": "${version}",
+	"name": "String Client Home",
+	"description": "A new home screen: animated background, your own skin you can carry around, and a tile row to jump straight back into a world or server.",
+	"authors": [
+		"String Client"
+	],
+	"license": "MIT",
+	"environment": "client",
+	"mixins": ["stringclient-home.mixins.json"],
+	"accessWidener": "stringclient-home.accesswidener",
+	"entrypoints": {
+		"client": [
+			"com.stringclient.home.HomeMod"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${minecraft}",
+		"java": ">=21",
+		"fabric-api": "*",
+		"stringclient-core": "*",
+		"stringclient-ui": "*"
+	},
+	"icon": "assets/stringclient-home/icon.png"
+}

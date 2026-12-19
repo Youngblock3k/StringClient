@@ -1,0 +1,11 @@
+// String Client FPS: its own mod, its own jar.
+dependencies {
+	implementation project(path: ':core', configuration: 'namedElements')
+}
+
+loom {
+	mods {
+		"stringclient-core" { sourceSet project(':core').sourceSets.main }
+		"stringclient-fps" { sourceSet sourceSets.main }
+	}
+}

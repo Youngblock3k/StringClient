@@ -1,0 +1,11 @@
+// String Client Coordinates: its own mod, its own jar.
+dependencies {
+	implementation project(path: ':core', configuration: 'namedElements')
+}
+
+loom {
+	mods {
+		"stringclient-core" { sourceSet project(':core').sourceSets.main }
+		"stringclient-coordinates" { sourceSet sourceSets.main }
+	}
+}

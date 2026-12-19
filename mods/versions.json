@@ -1,0 +1,19 @@
+{
+  "_note": "Which Minecraft versions each String Client mod is built for. 'status' is what is true today, not a promise.",
+  "loaders": {
+    "fabric": "Fabric",
+    "vulkan": "Vulkan (renderer option, not started)",
+    "vanilla": "Vanilla (no mods, launcher only)"
+  },
+  "versions": [
+    { "mc": "1.8.9",   "java": 8,  "loader": "legacy-fabric", "status": "not started" },
+    { "mc": "1.12.2",  "java": 8,  "loader": "legacy-fabric", "status": "not started" },
+    { "mc": "1.21.10", "java": 21, "loader": "fabric",        "status": "not started" },
+    { "mc": "1.21.11", "java": 21, "loader": "fabric",        "status": "in progress" },
+    { "mc": "26.1",    "java": 25, "loader": "fabric",        "status": "not started" },
+    { "mc": "26.1.2",  "java": 25, "loader": "fabric",        "status": "not started" },
+    { "mc": "26.2",    "java": 25, "loader": "fabric",        "status": "not started" },
+    { "mc": "26.3",    "java": 25, "loader": "fabric",        "status": "not started" },
+    { "mc": "26.4",    "java": 25, "loader": "fabric",        "status": "not started" }
+  ]
+}

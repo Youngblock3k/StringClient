@@ -1,0 +1,25 @@
+{
+	"schemaVersion": 1,
+	"id": "stringclient-core",
+	"version": "${version}",
+	"name": "String Client Core",
+	"description": "Shared StringClient library: the OLED look, rounded drawing, animations and the animated background. Needed by every other StringClient mod.",
+	"authors": [
+		"String Client"
+	],
+	"license": "MIT",
+	"environment": "client",
+	"mixins": ["stringclient-core.mixins.json"],
+	"entrypoints": {
+		"client": [
+			"com.stringclient.core.StringClientCore"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${minecraft}",
+		"java": ">=21",
+		"fabric-api": "*"
+	},
+	"icon": "assets/stringclient-core/icon.png"
+}

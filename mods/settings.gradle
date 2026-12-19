@@ -1,0 +1,20 @@
+pluginManagement {
+	repositories {
+		maven { name = 'Fabric'; url = 'https://maven.fabricmc.net/' }
+		mavenCentral()
+		gradlePluginPortal()
+		google()
+	}
+}
+
+rootProject.name = 'string-client-mods'
+
+// One module = one mod = one .jar
+include 'core'
+include 'fps'
+include 'coordinates'
+include 'clock'
+include 'home'
+
+// Jetpack Compose (JetBrains) rendering for StringClient buttons
+include 'ui'

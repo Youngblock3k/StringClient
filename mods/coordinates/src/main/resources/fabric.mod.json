@@ -1,0 +1,25 @@
+{
+	"schemaVersion": 1,
+	"id": "stringclient-coordinates",
+	"version": "${version}",
+	"name": "String Client Coordinates",
+	"description": "Where you are in the world: X, Y and Z, and which way you face. Handy for finding your way back.",
+	"authors": [
+		"String Client"
+	],
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.stringclient.coordinates.CoordinatesMod"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${minecraft}",
+		"java": ">=21",
+		"fabric-api": "*",
+		"stringclient-core": "*"
+	},
+	"icon": "assets/stringclient-coordinates/icon.png"
+}

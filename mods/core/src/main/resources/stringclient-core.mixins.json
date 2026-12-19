@@ -1,0 +1,7 @@
+{
+	"required": false,
+	"package": "com.stringclient.core.cape.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": ["AvatarRendererMixin", "CapeLayerMixin", "GameRendererMixin"],
+	"injectors": { "defaultRequire": 0 }
+}
